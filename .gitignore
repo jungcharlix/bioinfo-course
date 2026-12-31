@@ -1,0 +1,15 @@
+# 跑程式時自己產生的檔案
+results/
+deseq2_results_*.csv
+Rplots.pdf
+
+# 編輯器和系統的檔案
+.Rhistory
+.RData
+.Rproj.user/
+__pycache__/
+.DS_Store
+Thumbs.db
+
+# 打包出來的 zip 放 Releases，不進倉庫
+dist/
