@@ -19,7 +19,12 @@
 3. **寫 [CHANGELOG.md](CHANGELOG.md)。** 新的放最上面，寫日期、版本、課號、改了什麼、為什麼改。用新手看得懂的話。
 4. **檢查：** `python3 tools/check_repo.py`，要看到「都沒問題」。
 5. **打包：** `python3 tools/make_release_zips.py`，zip 會放在 `dist/`。
-6. **推上去，再建立新的 Release。** 標籤用新的版本號，說明貼這一版的版本紀錄，附上 `dist/` 裡**全部**的 zip，沒改的課也要附。
+6. **推上去，再建立新的 Release。** 附上 `dist/` 裡**全部**的 zip，沒改的課也要附。Release 要在 GitHub 網頁上建立：
+   1. 在倉庫首頁右邊按 **Releases**，再按 **Draft a new release**（第一次是 **Create a new release**）。
+   2. 按 **Choose a tag**（有時候寫 **Select tag**），輸入新的版本號，例如 `v0.1.0`，再按 **Create new tag**。Target 選 `main`。
+   3. 標題寫版本號和主題，說明貼這一版的版本紀錄。
+   4. 把 zip 拖進下面放檔案的框，等全部傳完。
+   5. 按 **Publish release**。
 7. **下載回來再試一次。** 從 Release 下載 zip，解壓縮，跑一次。
 
 第 6 步要附全部的 zip，是因為影片說明欄用的是「最新版」的連結。少附一課，那一課的連結就會失效。
