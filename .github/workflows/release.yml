@@ -1,0 +1,33 @@
+# 發布新版本：在 GitHub 網頁按 Actions → 發布新版本 → Run workflow 才會執行，不會自己跑。
+# 版本號和說明都從 CHANGELOG.md 最上面那一版拿。已經發布過的版本不會再動。
+name: 發布新版本
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: release
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: 檢查檔案
+        run: python3 tools/check_repo.py
+      - name: 打包每一課
+        run: python3 tools/make_release_zips.py
+      - name: 建立 Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(python3 tools/release_notes.py version)
+          if gh release view "$version" > /dev/null 2>&1; then
+            echo "::error::$version 已經發布過了。先在 CHANGELOG.md 最上面加一個新的版本。"
+            exit 1
+          fi
+          python3 tools/release_notes.py notes > dist/notes.md
+          gh release create "$version" dist/*.zip --target "$GITHUB_SHA" --title "$version" --notes-file dist/notes.md

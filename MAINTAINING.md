@@ -16,18 +16,13 @@
 
 1. **改檔案。** 一次提交只做一件事，提交說明用中文寫清楚，例如「1-2：修正說明裡的檔名」。
 2. **重跑改過的程式。** 在乾淨的資料夾跑，數字要和說明裡的「跑出來應該長這樣」一樣。不一樣就一起改，並寫進版本紀錄。
-3. **寫 [CHANGELOG.md](CHANGELOG.md)。** 新的放最上面，寫日期、版本、課號、改了什麼、為什麼改。用新手看得懂的話。
+3. **寫 [CHANGELOG.md](CHANGELOG.md)。** 新的放最上面，標題照 `## v0.1.0（2026-12-31）` 的寫法。寫日期、版本、課號、改了什麼、為什麼改。用新手看得懂的話。
 4. **檢查：** `python3 tools/check_repo.py`，要看到「都沒問題」。
-5. **打包：** `python3 tools/make_release_zips.py`，zip 會放在 `dist/`。
-6. **推上去，再建立新的 Release。** 附上 `dist/` 裡**全部**的 zip，沒改的課也要附。Release 要在 GitHub 網頁上建立：
-   1. 在倉庫首頁右邊按 **Releases**，再按 **Draft a new release**（第一次是 **Create a new release**）。
-   2. 按 **Choose a tag**（有時候寫 **Select tag**），輸入新的版本號，例如 `v0.1.0`，再按 **Create new tag**。Target 選 `main`。
-   3. 標題寫版本號和主題，說明貼這一版的版本紀錄。
-   4. 把 zip 拖進下面放檔案的框，等全部傳完。
-   5. 按 **Publish release**。
+5. **推上去：** `git push origin main`。
+6. **發布：** 在倉庫首頁上面按 **Actions**，左邊選「發布新版本」，按右邊的 **Run workflow**，再按一次綠色的 **Run workflow**。它會自己檢查、打包每一課、加上版本標籤，建立新的 Release。這個按鈕要有人按才會跑。
 7. **下載回來再試一次。** 從 Release 下載 zip，解壓縮，跑一次。
 
-第 6 步要附全部的 zip，是因為影片說明欄用的是「最新版」的連結。少附一課，那一課的連結就會失效。
+每一版都會附上全部的課，沒改的課也有，因為影片說明欄用的是「最新版」的連結，少附一課，那一課的連結就會失效。
 
 ```text
 最新版（貼在影片說明欄）：…/releases/latest/download/1-2-r-or-python.zip
@@ -49,10 +44,19 @@
 - 每一課都要有 `README.md`，照主題 1 的格式：影片連結、這裡有什麼、怎麼跑、跑出來應該長這樣、在哪裡試過、資料從哪裡來。
 - 影片還沒上架就寫「影片準備中」，不要先編連結。
 - 新的公開資料要查清楚能不能再分享，寫進 [DATA-SOURCES.md](DATA-SOURCES.md)。不確定就不要放檔案，改放下載的指令。
-- 超過 20 MB 的資料不要放進倉庫，只附在 Release。
+- 超過 20 MB 的資料不要放進倉庫，改放下載的指令，或另外找地方放。
 - 放好之後，更新首頁的課程表。
 - 不要放：小問題的答案、論文全文、製作影片的檔案、私人的網頁連結、任何人的個人資料。
 
 主題資料夾的名稱：
 
 `01-intro`、`02-first-analysis`、`03-computer-basics`、`04-raw-data-to-counts`、`05-public-data-and-papers`、`06-single-cell-basics`、`07-single-cell-advanced`、`08-bulk-advanced`、`09-spatial`、`10-variants`、`11-cancer-genomics`、`12-epigenomics`、`13-proteomics`、`14-multiomics`、`15-machine-learning`、`16-reproducibility`、`17-research-practice`、`18-microbiome`、`19-evolution-and-sequences`、`20-protein-structure`、`22-breast-cancer-project`、`23-tumor-cells`、`24-mutations-and-evolution`、`25-cell-lines-and-drugs`
+
+## 工具
+
+| 檔案 | 做什麼 |
+|---|---|
+| `tools/check_repo.py` | 檢查檔名、大小、連結和說明 |
+| `tools/make_release_zips.py` | 把每一課打包成 zip，放在 `dist/` |
+| `tools/release_notes.py` | 從版本紀錄做出 Release 的說明 |
+| `.github/workflows/release.yml` | 「發布新版本」那個按鈕 |
