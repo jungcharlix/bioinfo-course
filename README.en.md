@@ -1,6 +1,6 @@
-# Bioinformatics course files
+# 生資想通了: course files
 
-Code, practice data and handouts for the bioinformatics course on the YouTube channel 夏林的生物資訊教室. The videos and the materials are in Traditional Chinese.
+Code, practice data and handouts for 生資想通了, the bioinformatics series on the YouTube channel 夏林的生物資訊教室. The videos and the materials are in Traditional Chinese.
 
 - One folder per lesson, with the same number as the video. Topic 1 (`01-intro`) is ready; the other topics will follow.
 - To download one lesson without Git, open [Releases](../../releases/latest) and pick its zip under Assets.
