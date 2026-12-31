@@ -1,0 +1,103 @@
+1-4 拿到定序資料的第一天：R 跑出來的結果
+實際跑過：2026-12-29，Linux（Ubuntu 24.04），R 4.5.3，Rsubread 2.24.0。Mac 和 Windows 沒有試過。
+> 和 + 開頭的是程式，其他是電腦印出來的字。
+
+> x <- read.csv("airway_counts.csv")
+
+> counts <- as.matrix(x[, -(1:2)])
+
+> rownames(counts) <- x$gene_id
+
+> dim(counts)
+[1] 63677     8
+
+> head(counts[, 1:4])
+                SRR1039508 SRR1039509 SRR1039512 SRR1039513
+ENSG00000000003        679        448        873        408
+ENSG00000000005          0          0          0          0
+ENSG00000000419        467        515        621        365
+ENSG00000000457        260        211        263        164
+ENSG00000000460         60         55         40         35
+ENSG00000000938          0          0          2          0
+
+> counts[x$gene_name == "SRM", ]
+SRR1039508 SRR1039509 SRR1039512 SRR1039513 SRR1039516 SRR1039517 SRR1039520 SRR1039521 
+      1004       1255       1122       1313       1100       1879        745       1536 
+
+> counts[x$gene_name == "INS", ]
+SRR1039508 SRR1039509 SRR1039512 SRR1039513 SRR1039516 SRR1039517 SRR1039520 SRR1039521 
+         0          0          0          0          0          0          0          0 
+
+> colSums(counts)
+SRR1039508 SRR1039509 SRR1039512 SRR1039513 SRR1039516 SRR1039517 SRR1039520 SRR1039521 
+  20637971   18809481   25348649   15163415   24448408   30818215   19126151   21164133 
+
+> sum(counts)
+[1] 175516423
+
+> fk <- counts[x$gene_name == "FKBP5", 1:2]
+
+> fk
+SRR1039508 SRR1039509 
+       260       4652 
+
+> cpm <- fk/colSums(counts)[1:2] * 1e+06
+
+> round(cpm, 1)
+SRR1039508 SRR1039509 
+      12.6      247.3 
+
+> unname(round(cpm[2]/cpm[1], 1))
+[1] 19.6
+
+> if (requireNamespace("Rsubread", quietly = TRUE)) {
++     fc <- Rsubread::featureCounts("SRR1039508_subset.bam", annot.ext = "Homo_sapiens.GRCh37.75_subset.gtf", 
++         isGTFAnnotationFile = TRUE, isPairedEnd = TRUE)
++     print(fc$counts["ENSG00000116649", ])
++ }
+
+        ==========     _____ _    _ ____  _____  ______          _____  
+        =====         / ____| |  | |  _ \|  __ \|  ____|   /\   |  __ \ 
+          =====      | (___ | |  | | |_) | |__) | |__     /  \  | |  | |
+            ====      \___ \| |  | |  _ <|  _  /|  __|   / /\ \ | |  | |
+              ====    ____) | |__| | |_) | | \ \| |____ / ____ \| |__| |
+        ==========   |_____/ \____/|____/|_|  \_\______/_/    \_\_____/
+       Rsubread 2.24.0
+
+//========================== featureCounts setting ===========================\\
+||                                                                            ||
+||             Input files : 1 BAM file                                       ||
+||                                                                            ||
+||                           SRR1039508_subset.bam                            ||
+||                                                                            ||
+||              Paired-end : yes                                              ||
+||        Count read pairs : yes                                              ||
+||              Annotation : Homo_sapiens.GRCh37.75_subset.gtf (GTF)          ||
+||      Dir for temp files : .                                                ||
+||                 Threads : 1                                                ||
+||                   Level : meta-feature level                               ||
+||      Multimapping reads : counted                                          ||
+|| Multi-overlapping reads : not counted                                      ||
+||   Min overlapping bases : 1                                                ||
+||                                                                            ||
+\\============================================================================//
+
+//================================= Running ==================================\\
+||                                                                            ||
+|| Load annotation file Homo_sapiens.GRCh37.75_subset.gtf ...                 ||
+||    Features : 406                                                          ||
+||    Meta-features : 20                                                      ||
+||    Chromosomes/contigs : 1                                                 ||
+||                                                                            ||
+|| Process BAM file SRR1039508_subset.bam...                                  ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 7142                                                 ||
+||    Successfully assigned alignments : 6734 (94.3%)                         ||
+||    Running time : 0.00 minutes                                             ||
+||                                                                            ||
+|| Write the final count table.                                               ||
+|| Write the read assignment summary.                                         ||
+||                                                                            ||
+\\============================================================================//
+
+[1] 1004
